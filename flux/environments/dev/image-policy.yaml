@@ -1,0 +1,13 @@
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: x1-core-node-dev
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: x1-core-node-dev
+  filterTags:
+    pattern: '^dev-[a-f0-9]{7}$'
+  policy:
+    alphabetical:
+      order: desc

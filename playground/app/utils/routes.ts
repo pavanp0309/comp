@@ -1,0 +1,15 @@
+export const ROUTES = {
+  layout: '/layout',
+  resellers: '/layout/resellers',
+  rooftops: '/layout/rooftops',
+  stores: '/layout/stores',
+  forms: '/layout/forms',
+  dashboard: '/layout/dashboard',
+  catalog: '/layout/catalog',
+  v13Resellers: '/layout/v13-resellers',
+  v13Rooftops: '/layout/v13-rooftops',
+  v13Stores: '/layout/v13-stores',
+  v13Forms: '/layout/v13-forms',
+  v13Billing: '/layout/v13-billing',
+  v13Search: '/layout/v13-search',
+} as const;

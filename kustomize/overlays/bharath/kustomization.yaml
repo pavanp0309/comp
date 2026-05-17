@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bharath
+resources:
+  - ../../base
+  - ingress-b.yaml
+  - ingress-preview-b.yaml
+patches:
+  - path: configmap-patch.yaml
+  - path: preview-analysis-template-patch.yaml
+  - path: active-analysis-template-patch.yaml
+  - path: rollout-governance-patch.yaml
+images:
+  - name: x1-core-node
+    newName: registry.digitalocean.com/x1core/x1node-bharath
+    newTag: bharath-z20260223114439-60edfad # {"$imagepolicy": "flux-system:x1-core-node-bharath:tag"}

@@ -1,0 +1,1 @@
+import{a as i}from"./useFocusRing-D5p0vdZR.js";import{r as n}from"./iframe-C8Le9Kzu.js";function f(r,d,o){let a=i(()=>{o&&o(d)});n.useEffect(()=>{var t;let e=r==null||(t=r.current)===null||t===void 0?void 0:t.form;return e?.addEventListener("reset",a),()=>{e?.removeEventListener("reset",a)}},[r])}export{f as $};

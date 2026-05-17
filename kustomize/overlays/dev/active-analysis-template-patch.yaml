@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: active-analysis
+spec:
+  args:
+    - name: namespace
+  metrics:
+    - name: active-health
+      initialDelay: 15s
+      interval: 10s
+      count: 5
+      failureLimit: 1
+      consecutiveErrorLimit: 1
+      provider:
+        web:
+          url: http://x1-core-node-active.{{args.namespace}}.svc.cluster.local/analysisz
+          timeoutSeconds: 5
+          jsonPath: "{$.status}"
+      successCondition: result == "ok"
+      failureCondition: result != "ok"

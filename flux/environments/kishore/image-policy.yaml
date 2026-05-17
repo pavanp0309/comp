@@ -1,0 +1,13 @@
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: x1-core-node-kishore
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: x1-core-node-kishore
+  filterTags:
+    pattern: '^kishore-[a-f0-9]{7}$'
+  policy:
+    alphabetical:
+      order: desc

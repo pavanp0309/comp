@@ -1,0 +1,47 @@
+@import "./primitives/colors.css";
+@import "./primitives/typography.css";
+@import "./primitives/spacing.css";
+@import "./primitives/radii.css";
+@import "./primitives/shadows.css";
+@import "./primitives/layout.css";
+@import "./semantic/color.css";
+/* @import "./semantic/text.css"; */
+@import "./semantic/themes.css";
+
+/* Scrollbar styling:
+   - Standards path first (Firefox and future-compatible engines)
+   - WebKit fallback for Chromium/Safari
+*/
+.x1-scrollbar {
+  scrollbar-gutter: stable;
+}
+
+@supports (scrollbar-color: auto) {
+  .x1-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-subtle) 55%, transparent) transparent;
+  }
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .x1-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .x1-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .x1-scrollbar::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--color-subtle) 55%, transparent);
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background-clip: content-box;
+    transition: background-color 120ms ease;
+  }
+
+  .x1-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--color-subtle) 90%, transparent);
+  }
+}

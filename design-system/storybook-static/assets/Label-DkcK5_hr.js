@@ -1,0 +1,1 @@
+import{j as t}from"./jsx-runtime-u17CrQMm.js";import{$ as s}from"./Label-Cew2AAmf.js";import{c as m}from"./cn-CEmwZijL.js";function a({className:o,...e}){return t.jsx(s,{className:m("text-sm font-medium text-default",o),...e})}a.__docgenInfo={description:"",methods:[],displayName:"Label",composes:["ComponentProps"]};export{a as L};

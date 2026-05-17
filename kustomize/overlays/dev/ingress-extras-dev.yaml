@@ -1,0 +1,71 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: x1-playground
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: x1playground-sandbox.atamai.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: x1-playground-active
+                port:
+                  number: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: x1-playground-preview
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: x1playground-preview-sandbox.atamai.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: x1-playground-preview
+                port:
+                  number: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: x1-storybook
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: x1storybook-sandbox.atamai.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: x1-storybook-active
+                port:
+                  number: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: x1-storybook-preview
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: x1storybook-preview-sandbox.atamai.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: x1-storybook-preview
+                port:
+                  number: 80

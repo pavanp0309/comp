@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: x1-core-node-config
+data:
+  ENVIRONMENT: "kishore"
+  LOG_LEVEL: "info"

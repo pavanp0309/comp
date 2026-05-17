@@ -1,0 +1,44 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Build artifacts (built fresh inside Docker)
+dist
+**/dist
+build
+**/build
+storybook-static
+**/storybook-static
+
+# Git
+.git
+.gitignore
+
+# Logs
+*.log
+**/*.log
+
+# Environment
+.env
+.env.*
+
+# Test outputs
+coverage
+playwright-report
+test-results
+blob-report
+
+# Cache
+.cache
+**/.cache
+
+# Editor
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs
+docs

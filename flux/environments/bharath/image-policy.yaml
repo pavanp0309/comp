@@ -1,0 +1,13 @@
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: x1-core-node-bharath
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: x1-core-node-bharath
+  filterTags:
+    pattern: '^bharath-z[0-9]{14}-[a-f0-9]{7,40}$'
+  policy:
+    alphabetical:
+      order: asc

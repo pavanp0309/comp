@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: x1-core-node-active
+  annotations:
+    # Allow Argo Rollouts to own dynamic selector changes during promotions.
+    kustomize.toolkit.fluxcd.io/ssa: IfNotPresent
+spec:
+  ports:
+    - port: 80
+      targetPort: 3000
+      name: http
+  selector:
+    app: x1-core-node

@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: staging
+resources:
+  - ../../base
+  - ingress-staging.yaml
+  - ingress-extras-staging.yaml
+patches:
+  - path: configmap-patch.yaml
+  - target:
+      group: argoproj.io
+      version: v1alpha1
+      kind: Rollout
+    patch: |-
+      - op: replace
+        path: /spec/strategy/blueGreen/autoPromotionEnabled
+        value: true
+      - op: add
+        path: /spec/strategy/blueGreen/autoPromotionSeconds
+        value: 60
+images:
+  - name: x1-core-node
+    newName: registry.digitalocean.com/x1core/x1node-staging
+    newTag: staging-8dc08b5 # {"$imagepolicy": "flux-system:x1-core-node-staging:tag"}
+  - name: x1-playground
+    newName: registry.digitalocean.com/x1core/x1node-playground-staging
+    newTag: staging-8dc08b5
+  - name: x1-storybook
+    newName: registry.digitalocean.com/x1core/x1node-storybook-staging
+    newTag: staging-8dc08b5
