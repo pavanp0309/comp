@@ -1,0 +1,290 @@
+{
+  "name": "@d4ai/x1compoenents",
+  "version": "0.0.5",
+  "type": "module",
+  "description": "X1 Design System - Production-ready React components with tree-shaking support",
+  "author": "X1 Team",
+  "license": "UNLICENSED",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/D4AI/X1Compoenents.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/components/core/index.d.ts",
+        "default": "./dist/components/core/index.js"
+      },
+      "require": {
+        "types": "./dist/components/core/index.d.cts",
+        "default": "./dist/components/core/index.cjs"
+      }
+    },
+    "./form": {
+      "types": "./dist/modules/form/index.d.ts",
+      "import": "./dist/modules/form/index.js",
+      "require": "./dist/modules/form/index.cjs"
+    },
+    "./form/runtime": {
+      "types": "./dist/modules/form/runtime/index.d.ts",
+      "import": "./dist/modules/form/runtime/index.js",
+      "require": "./dist/modules/form/runtime/index.cjs"
+    },
+    "./form/primitives": {
+      "types": "./dist/modules/form/primitives/index.d.ts",
+      "import": "./dist/modules/form/primitives/index.js",
+      "require": "./dist/modules/form/primitives/index.cjs"
+    },
+    "./form/types": {
+      "types": "./dist/modules/form/types/index.d.ts",
+      "import": "./dist/modules/form/types/index.js",
+      "require": "./dist/modules/form/types/index.cjs"
+    },
+    "./disclosure": {
+      "import": {
+        "types": "./dist/components/disclosure/index.d.ts",
+        "default": "./dist/components/disclosure/index.js"
+      },
+      "require": {
+        "types": "./dist/components/disclosure/index.d.cts",
+        "default": "./dist/components/disclosure/index.cjs"
+      }
+    },
+    "./navigation": {
+      "import": {
+        "types": "./dist/components/navigation/index.d.ts",
+        "default": "./dist/components/navigation/index.js"
+      },
+      "require": {
+        "types": "./dist/components/navigation/index.d.cts",
+        "default": "./dist/components/navigation/index.cjs"
+      }
+    },
+    "./overlays": {
+      "import": {
+        "types": "./dist/components/overlays/index.d.ts",
+        "default": "./dist/components/overlays/index.js"
+      },
+      "require": {
+        "types": "./dist/components/overlays/index.d.cts",
+        "default": "./dist/components/overlays/index.cjs"
+      }
+    },
+    "./layout": {
+      "types": "./dist/components/layout/index.d.ts",
+      "import": "./dist/components/layout/index.js",
+      "require": "./dist/components/layout/index.cjs"
+    },
+    "./app-shell": {
+      "types": "./dist/modules/app-shell/index.d.ts",
+      "import": "./dist/modules/app-shell/index.js",
+      "require": "./dist/modules/app-shell/index.cjs"
+    },
+    "./data-table": {
+      "types": "./dist/modules/data-table/index.d.ts",
+      "import": "./dist/modules/data-table/index.js",
+      "require": "./dist/modules/data-table/index.cjs"
+    },
+    "./data-table/simple": {
+      "types": "./dist/modules/data-table/simple/index.d.ts",
+      "import": "./dist/modules/data-table/simple/index.js",
+      "require": "./dist/modules/data-table/simple/index.cjs"
+    },
+    "./data-display": {
+      "import": {
+        "types": "./dist/components/data-display/index.d.ts",
+        "default": "./dist/components/data-display/index.js"
+      },
+      "require": {
+        "types": "./dist/components/data-display/index.d.cts",
+        "default": "./dist/components/data-display/index.cjs"
+      }
+    },
+    "./date-time": {
+      "import": {
+        "types": "./dist/components/date-time/index.d.ts",
+        "default": "./dist/components/date-time/index.js"
+      },
+      "require": {
+        "types": "./dist/components/date-time/index.d.cts",
+        "default": "./dist/components/date-time/index.cjs"
+      }
+    },
+    "./media": {
+      "import": {
+        "types": "./dist/components/media/index.d.ts",
+        "default": "./dist/components/media/index.js"
+      },
+      "require": {
+        "types": "./dist/components/media/index.d.cts",
+        "default": "./dist/components/media/index.cjs"
+      }
+    },
+    "./sliders-pickers": {
+      "import": {
+        "types": "./dist/components/sliders-pickers/index.d.ts",
+        "default": "./dist/components/sliders-pickers/index.js"
+      },
+      "require": {
+        "types": "./dist/components/sliders-pickers/index.d.cts",
+        "default": "./dist/components/sliders-pickers/index.cjs"
+      }
+    },
+    "./utils": {
+      "import": {
+        "types": "./dist/utils/index.d.ts",
+        "default": "./dist/utils/index.js"
+      },
+      "require": {
+        "types": "./dist/utils/index.d.cts",
+        "default": "./dist/utils/index.cjs"
+      }
+    },
+    "./hooks": {
+      "import": {
+        "types": "./dist/hooks/index.d.ts",
+        "default": "./dist/hooks/index.js"
+      },
+      "require": {
+        "types": "./dist/hooks/index.d.cts",
+        "default": "./dist/hooks/index.cjs"
+      }
+    },
+    "./types": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/types/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.cts",
+        "default": "./dist/types/index.cjs"
+      }
+    },
+    "./constants": {
+      "import": {
+        "types": "./dist/constants/index.d.ts",
+        "default": "./dist/constants/index.js"
+      },
+      "require": {
+        "types": "./dist/constants/index.d.cts",
+        "default": "./dist/constants/index.cjs"
+      }
+    },
+    "./tokens": "./dist/tokens/index.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rimraf dist",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:palette": "node ./scripts/check-raw-palette.mjs",
+    "lint:html-safety": "node ./scripts/check-html-safety.mjs",
+    "lint:form-boundary": "node ./scripts/check-form-import-boundary.mjs",
+    "lint:form-validation": "node ./scripts/check-form-validation.mjs",
+    "biome:staged": "biome check --write --staged --no-errors-on-unmatched",
+    "biome:changed": "biome check --changed --since=main",
+    "biome:ci": "biome ci .",
+    "storybook:clean": "rimraf .cache/storybook",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "@internationalized/date": "^3.12.0",
+    "@splidejs/react-splide": "^0.7.12",
+    "@splidejs/splide": "^4.1.4",
+    "@splidejs/splide-extension-auto-scroll": "^0.5.3",
+    "@tanstack/react-table": "^8.20.5",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.460.0",
+    "react-aria-components": "^1.5.0",
+    "tailwind-merge": "^2.6.0",
+    "zustand": "^5.0.2",
+    "vlitejs": "^8.1.1"
+  },
+  "peerDependenciesMeta": {
+    "vlitejs": {
+      "optional": true
+    },
+    "@splidejs/react-splide": {
+      "optional": true
+    },
+    "@splidejs/splide": {
+      "optional": true
+    },
+    "@splidejs/splide-extension-auto-scroll": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@internationalized/date": "^3.12.0",
+    "@splidejs/react-splide": "^0.7.12",
+    "@splidejs/splide": "^4.1.4",
+    "@splidejs/splide-extension-auto-scroll": "^0.5.3",
+    "@storybook/addon-a11y": "^10.2.10",
+    "@storybook/addon-docs": "^10.2.10",
+    "@storybook/react-vite": "^10.2.10",
+    "@tailwindcss/vite": "^4.1.18",
+    "@tanstack/react-table": "^8.20.5",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^22.19.7",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.2",
+    "@vitest/coverage-v8": "^4.0.18",
+    "@vitest/ui": "^4.0.18",
+    "clsx": "^2.1.1",
+    "jsdom": "^25.0.1",
+    "lucide-react": "^0.460.0",
+    "playwright": "^1.58.2",
+    "react": "^19.0.0",
+    "react-aria-components": "^1.5.0",
+    "react-dom": "^19.0.0",
+    "rimraf": "^6.0.1",
+    "storybook": "^10.2.10",
+    "tailwind-merge": "^2.6.0",
+    "tailwindcss": "^4.1.18",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^4.0.18",
+    "vlitejs": "^8.1.1",
+    "zustand": "^5.0.2"
+  }
+}

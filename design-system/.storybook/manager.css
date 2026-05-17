@@ -1,0 +1,8 @@
+#storybook-explorer-tree [data-item-id="welcome--welcome"] a > div:first-child,
+#storybook-explorer-tree [data-item-id="getting-started--getting-started"] a > div:first-child {
+  display: none;
+}
+
+.sidebar-header a {
+  font-size: 24px;
+}

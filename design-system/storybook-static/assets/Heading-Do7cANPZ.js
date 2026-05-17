@@ -1,0 +1,1 @@
+import{c as f}from"./RSPContexts-z1I5Bp7u.js";import{c as m}from"./utils-RYKozMHl.js";import{r as s,R as d}from"./iframe-C8Le9Kzu.js";const x=s.forwardRef(function(e,a){[e,a]=m(e,a,f);let{children:t,level:l=3,className:r,...o}=e,c=`h${l}`;return d.createElement(c,{...o,ref:a,className:r??"react-aria-Heading"},t)});export{x as $};

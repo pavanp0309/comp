@@ -1,0 +1,36 @@
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: x1-core-node-dev
+  namespace: flux-system
+spec:
+  interval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: x1console-manifest
+  git:
+    checkout:
+      ref:
+        branch: dev
+    commit:
+      author:
+        name: x1-gitops-bot
+        email: x1-gitops-bot@users.noreply.github.com
+      messageTemplate: |-
+        chore(gitops): update images in {{ .AutomationObject }}
+
+        Files:
+        {{- range $filename, $_ := .Changed.FileChanges }}
+          - {{ $filename }}
+        {{- end }}
+        Objects:
+        {{- range $resource, $_ := .Changed.Objects }}
+          - {{ $resource.Kind }} {{ $resource.Name }}
+        {{- end }}
+
+        [skip ci]
+    push:
+      branch: dev
+  update:
+    strategy: Setters
+    path: ./kustomize/overlays/dev

@@ -1,0 +1,56 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: x1compoenents-dev
+resources:
+  - ../../base
+  - namespace.yaml
+  - ingress-dev.yaml
+  - ingress-extras-dev.yaml
+patches:
+  - path: preview-analysis-template-patch.yaml
+  - path: active-analysis-template-patch.yaml
+  - target:
+      group: argoproj.io
+      version: v1alpha1
+      kind: Rollout
+    patch: |-
+      - op: replace
+        path: /spec/strategy/blueGreen/autoPromotionEnabled
+        value: true
+      - op: add
+        path: /spec/strategy/blueGreen/autoPromotionSeconds
+        value: 30
+  - target:
+      group: argoproj.io
+      version: v1alpha1
+      kind: Rollout
+      name: x1-core-node
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/command
+        value:
+          - node
+          - -e
+          - |
+            require("http")
+              .createServer((req, res) => {
+                res.writeHead(200, { "content-type": "application/json" });
+                res.end(JSON.stringify({ status: "ok", app: "x1-core-node", env: "dev" }));
+              })
+              .listen(3000, "0.0.0.0");
+configMapGenerator:
+  - name: x1-core-node-config
+    behavior: merge
+    literals:
+      - ENVIRONMENT=dev
+      - LOG_LEVEL=debug
+images:
+  - name: x1-core-node
+    newName: registry.digitalocean.com/x1core/x1node-dev
+    newTag: dev-8ab5cc0
+  - name: x1-playground
+    newName: registry.digitalocean.com/x1core/x1node-playground-dev
+    newTag: dev-8ab5cc0
+  - name: x1-storybook
+    newName: registry.digitalocean.com/x1core/x1node-storybook-dev
+    newTag: dev-8ab5cc0

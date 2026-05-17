@@ -1,0 +1,13 @@
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: x1-core-node-bharath
+  namespace: flux-system
+spec:
+  image: registry.digitalocean.com/x1core/x1node-bharath
+  interval: 1m
+  provider: generic
+  secretRef:
+    name: x1core
+  exclusionList:
+    - '^.*\.sig$'

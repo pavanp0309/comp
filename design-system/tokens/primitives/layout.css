@@ -1,0 +1,92 @@
+/* Grid column template extensions — Tailwind default: 1–12, we extend to 24 */
+@theme {
+  --grid-template-columns-13: repeat(13, minmax(0, 1fr));
+  --grid-template-columns-14: repeat(14, minmax(0, 1fr));
+  --grid-template-columns-15: repeat(15, minmax(0, 1fr));
+  --grid-template-columns-16: repeat(16, minmax(0, 1fr));
+  --grid-template-columns-17: repeat(17, minmax(0, 1fr));
+  --grid-template-columns-18: repeat(18, minmax(0, 1fr));
+  --grid-template-columns-19: repeat(19, minmax(0, 1fr));
+  --grid-template-columns-20: repeat(20, minmax(0, 1fr));
+  --grid-template-columns-21: repeat(21, minmax(0, 1fr));
+  --grid-template-columns-22: repeat(22, minmax(0, 1fr));
+  --grid-template-columns-23: repeat(23, minmax(0, 1fr));
+  --grid-template-columns-24: repeat(24, minmax(0, 1fr));
+}
+
+/* Column span utilities 13–24 (Tailwind default stops at 12).
+   @utility in Tailwind v4 auto-generates responsive variants: sm:, md:, lg:, xl: */
+@utility col-span-13 {
+  grid-column: span 13 / span 13;
+}
+@utility col-span-14 {
+  grid-column: span 14 / span 14;
+}
+@utility col-span-15 {
+  grid-column: span 15 / span 15;
+}
+@utility col-span-16 {
+  grid-column: span 16 / span 16;
+}
+@utility col-span-17 {
+  grid-column: span 17 / span 17;
+}
+@utility col-span-18 {
+  grid-column: span 18 / span 18;
+}
+@utility col-span-19 {
+  grid-column: span 19 / span 19;
+}
+@utility col-span-20 {
+  grid-column: span 20 / span 20;
+}
+@utility col-span-21 {
+  grid-column: span 21 / span 21;
+}
+@utility col-span-22 {
+  grid-column: span 22 / span 22;
+}
+@utility col-span-23 {
+  grid-column: span 23 / span 23;
+}
+@utility col-span-24 {
+  grid-column: span 24 / span 24;
+}
+
+/* col-start 14–25 for offset support (offset N → col-start N+1, max offset 23 → start 24) */
+@utility col-start-14 {
+  grid-column-start: 14;
+}
+@utility col-start-15 {
+  grid-column-start: 15;
+}
+@utility col-start-16 {
+  grid-column-start: 16;
+}
+@utility col-start-17 {
+  grid-column-start: 17;
+}
+@utility col-start-18 {
+  grid-column-start: 18;
+}
+@utility col-start-19 {
+  grid-column-start: 19;
+}
+@utility col-start-20 {
+  grid-column-start: 20;
+}
+@utility col-start-21 {
+  grid-column-start: 21;
+}
+@utility col-start-22 {
+  grid-column-start: 22;
+}
+@utility col-start-23 {
+  grid-column-start: 23;
+}
+@utility col-start-24 {
+  grid-column-start: 24;
+}
+@utility col-start-25 {
+  grid-column-start: 25;
+}

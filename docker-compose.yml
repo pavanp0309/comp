@@ -1,0 +1,16 @@
+services:
+  storybook:
+    build:
+      context: .
+      dockerfile: Dockerfile.storybook
+    ports:
+      - "6006:3000"
+    restart: unless-stopped
+
+  playground:
+    build:
+      context: .
+      dockerfile: Dockerfile.playground
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

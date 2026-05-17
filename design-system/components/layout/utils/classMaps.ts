@@ -1,0 +1,650 @@
+import type {
+  AlignItems,
+  Breakpoint,
+  ColSpan,
+  GridCols,
+  JustifyContent,
+  ResponsiveValue,
+  SpacingToken,
+} from '../types';
+
+// Grid columns — gridColsMap[breakpoint][cols] → Tailwind class string
+// All string literals are static so Tailwind v4 scanner detects them via @source
+
+const gridColsBase: Record<GridCols, string> = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-2',
+  3: 'grid-cols-3',
+  4: 'grid-cols-4',
+  5: 'grid-cols-5',
+  6: 'grid-cols-6',
+  7: 'grid-cols-7',
+  8: 'grid-cols-8',
+  9: 'grid-cols-9',
+  10: 'grid-cols-10',
+  11: 'grid-cols-11',
+  12: 'grid-cols-12',
+  13: 'grid-cols-13',
+  14: 'grid-cols-14',
+  15: 'grid-cols-15',
+  16: 'grid-cols-16',
+  17: 'grid-cols-17',
+  18: 'grid-cols-18',
+  19: 'grid-cols-19',
+  20: 'grid-cols-20',
+  21: 'grid-cols-21',
+  22: 'grid-cols-22',
+  23: 'grid-cols-23',
+  24: 'grid-cols-24',
+};
+
+const gridColsSm: Record<GridCols, string> = {
+  1: 'sm:grid-cols-1',
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-3',
+  4: 'sm:grid-cols-4',
+  5: 'sm:grid-cols-5',
+  6: 'sm:grid-cols-6',
+  7: 'sm:grid-cols-7',
+  8: 'sm:grid-cols-8',
+  9: 'sm:grid-cols-9',
+  10: 'sm:grid-cols-10',
+  11: 'sm:grid-cols-11',
+  12: 'sm:grid-cols-12',
+  13: 'sm:grid-cols-13',
+  14: 'sm:grid-cols-14',
+  15: 'sm:grid-cols-15',
+  16: 'sm:grid-cols-16',
+  17: 'sm:grid-cols-17',
+  18: 'sm:grid-cols-18',
+  19: 'sm:grid-cols-19',
+  20: 'sm:grid-cols-20',
+  21: 'sm:grid-cols-21',
+  22: 'sm:grid-cols-22',
+  23: 'sm:grid-cols-23',
+  24: 'sm:grid-cols-24',
+};
+
+const gridColsMd: Record<GridCols, string> = {
+  1: 'md:grid-cols-1',
+  2: 'md:grid-cols-2',
+  3: 'md:grid-cols-3',
+  4: 'md:grid-cols-4',
+  5: 'md:grid-cols-5',
+  6: 'md:grid-cols-6',
+  7: 'md:grid-cols-7',
+  8: 'md:grid-cols-8',
+  9: 'md:grid-cols-9',
+  10: 'md:grid-cols-10',
+  11: 'md:grid-cols-11',
+  12: 'md:grid-cols-12',
+  13: 'md:grid-cols-13',
+  14: 'md:grid-cols-14',
+  15: 'md:grid-cols-15',
+  16: 'md:grid-cols-16',
+  17: 'md:grid-cols-17',
+  18: 'md:grid-cols-18',
+  19: 'md:grid-cols-19',
+  20: 'md:grid-cols-20',
+  21: 'md:grid-cols-21',
+  22: 'md:grid-cols-22',
+  23: 'md:grid-cols-23',
+  24: 'md:grid-cols-24',
+};
+
+const gridColsLg: Record<GridCols, string> = {
+  1: 'lg:grid-cols-1',
+  2: 'lg:grid-cols-2',
+  3: 'lg:grid-cols-3',
+  4: 'lg:grid-cols-4',
+  5: 'lg:grid-cols-5',
+  6: 'lg:grid-cols-6',
+  7: 'lg:grid-cols-7',
+  8: 'lg:grid-cols-8',
+  9: 'lg:grid-cols-9',
+  10: 'lg:grid-cols-10',
+  11: 'lg:grid-cols-11',
+  12: 'lg:grid-cols-12',
+  13: 'lg:grid-cols-13',
+  14: 'lg:grid-cols-14',
+  15: 'lg:grid-cols-15',
+  16: 'lg:grid-cols-16',
+  17: 'lg:grid-cols-17',
+  18: 'lg:grid-cols-18',
+  19: 'lg:grid-cols-19',
+  20: 'lg:grid-cols-20',
+  21: 'lg:grid-cols-21',
+  22: 'lg:grid-cols-22',
+  23: 'lg:grid-cols-23',
+  24: 'lg:grid-cols-24',
+};
+
+const gridColsXl: Record<GridCols, string> = {
+  1: 'xl:grid-cols-1',
+  2: 'xl:grid-cols-2',
+  3: 'xl:grid-cols-3',
+  4: 'xl:grid-cols-4',
+  5: 'xl:grid-cols-5',
+  6: 'xl:grid-cols-6',
+  7: 'xl:grid-cols-7',
+  8: 'xl:grid-cols-8',
+  9: 'xl:grid-cols-9',
+  10: 'xl:grid-cols-10',
+  11: 'xl:grid-cols-11',
+  12: 'xl:grid-cols-12',
+  13: 'xl:grid-cols-13',
+  14: 'xl:grid-cols-14',
+  15: 'xl:grid-cols-15',
+  16: 'xl:grid-cols-16',
+  17: 'xl:grid-cols-17',
+  18: 'xl:grid-cols-18',
+  19: 'xl:grid-cols-19',
+  20: 'xl:grid-cols-20',
+  21: 'xl:grid-cols-21',
+  22: 'xl:grid-cols-22',
+  23: 'xl:grid-cols-23',
+  24: 'xl:grid-cols-24',
+};
+
+const gridCols2xl: Record<GridCols, string> = {
+  1: '2xl:grid-cols-1',
+  2: '2xl:grid-cols-2',
+  3: '2xl:grid-cols-3',
+  4: '2xl:grid-cols-4',
+  5: '2xl:grid-cols-5',
+  6: '2xl:grid-cols-6',
+  7: '2xl:grid-cols-7',
+  8: '2xl:grid-cols-8',
+  9: '2xl:grid-cols-9',
+  10: '2xl:grid-cols-10',
+  11: '2xl:grid-cols-11',
+  12: '2xl:grid-cols-12',
+  13: '2xl:grid-cols-13',
+  14: '2xl:grid-cols-14',
+  15: '2xl:grid-cols-15',
+  16: '2xl:grid-cols-16',
+  17: '2xl:grid-cols-17',
+  18: '2xl:grid-cols-18',
+  19: '2xl:grid-cols-19',
+  20: '2xl:grid-cols-20',
+  21: '2xl:grid-cols-21',
+  22: '2xl:grid-cols-22',
+  23: '2xl:grid-cols-23',
+  24: '2xl:grid-cols-24',
+};
+
+export const gridColsMap: Record<Breakpoint, Record<GridCols, string>> = {
+  base: gridColsBase,
+  sm: gridColsSm,
+  md: gridColsMd,
+  lg: gridColsLg,
+  xl: gridColsXl,
+  '2xl': gridCols2xl,
+};
+
+// Col span — colSpanMap[breakpoint][span] → Tailwind class string
+
+const colSpanBase: Record<ColSpan, string> = {
+  1: 'col-span-1',
+  2: 'col-span-2',
+  3: 'col-span-3',
+  4: 'col-span-4',
+  5: 'col-span-5',
+  6: 'col-span-6',
+  7: 'col-span-7',
+  8: 'col-span-8',
+  9: 'col-span-9',
+  10: 'col-span-10',
+  11: 'col-span-11',
+  12: 'col-span-12',
+  13: 'col-span-13',
+  14: 'col-span-14',
+  15: 'col-span-15',
+  16: 'col-span-16',
+  17: 'col-span-17',
+  18: 'col-span-18',
+  19: 'col-span-19',
+  20: 'col-span-20',
+  21: 'col-span-21',
+  22: 'col-span-22',
+  23: 'col-span-23',
+  24: 'col-span-24',
+};
+
+const colSpanSm: Record<ColSpan, string> = {
+  1: 'sm:col-span-1',
+  2: 'sm:col-span-2',
+  3: 'sm:col-span-3',
+  4: 'sm:col-span-4',
+  5: 'sm:col-span-5',
+  6: 'sm:col-span-6',
+  7: 'sm:col-span-7',
+  8: 'sm:col-span-8',
+  9: 'sm:col-span-9',
+  10: 'sm:col-span-10',
+  11: 'sm:col-span-11',
+  12: 'sm:col-span-12',
+  13: 'sm:col-span-13',
+  14: 'sm:col-span-14',
+  15: 'sm:col-span-15',
+  16: 'sm:col-span-16',
+  17: 'sm:col-span-17',
+  18: 'sm:col-span-18',
+  19: 'sm:col-span-19',
+  20: 'sm:col-span-20',
+  21: 'sm:col-span-21',
+  22: 'sm:col-span-22',
+  23: 'sm:col-span-23',
+  24: 'sm:col-span-24',
+};
+
+const colSpanMd: Record<ColSpan, string> = {
+  1: 'md:col-span-1',
+  2: 'md:col-span-2',
+  3: 'md:col-span-3',
+  4: 'md:col-span-4',
+  5: 'md:col-span-5',
+  6: 'md:col-span-6',
+  7: 'md:col-span-7',
+  8: 'md:col-span-8',
+  9: 'md:col-span-9',
+  10: 'md:col-span-10',
+  11: 'md:col-span-11',
+  12: 'md:col-span-12',
+  13: 'md:col-span-13',
+  14: 'md:col-span-14',
+  15: 'md:col-span-15',
+  16: 'md:col-span-16',
+  17: 'md:col-span-17',
+  18: 'md:col-span-18',
+  19: 'md:col-span-19',
+  20: 'md:col-span-20',
+  21: 'md:col-span-21',
+  22: 'md:col-span-22',
+  23: 'md:col-span-23',
+  24: 'md:col-span-24',
+};
+
+const colSpanLg: Record<ColSpan, string> = {
+  1: 'lg:col-span-1',
+  2: 'lg:col-span-2',
+  3: 'lg:col-span-3',
+  4: 'lg:col-span-4',
+  5: 'lg:col-span-5',
+  6: 'lg:col-span-6',
+  7: 'lg:col-span-7',
+  8: 'lg:col-span-8',
+  9: 'lg:col-span-9',
+  10: 'lg:col-span-10',
+  11: 'lg:col-span-11',
+  12: 'lg:col-span-12',
+  13: 'lg:col-span-13',
+  14: 'lg:col-span-14',
+  15: 'lg:col-span-15',
+  16: 'lg:col-span-16',
+  17: 'lg:col-span-17',
+  18: 'lg:col-span-18',
+  19: 'lg:col-span-19',
+  20: 'lg:col-span-20',
+  21: 'lg:col-span-21',
+  22: 'lg:col-span-22',
+  23: 'lg:col-span-23',
+  24: 'lg:col-span-24',
+};
+
+const colSpanXl: Record<ColSpan, string> = {
+  1: 'xl:col-span-1',
+  2: 'xl:col-span-2',
+  3: 'xl:col-span-3',
+  4: 'xl:col-span-4',
+  5: 'xl:col-span-5',
+  6: 'xl:col-span-6',
+  7: 'xl:col-span-7',
+  8: 'xl:col-span-8',
+  9: 'xl:col-span-9',
+  10: 'xl:col-span-10',
+  11: 'xl:col-span-11',
+  12: 'xl:col-span-12',
+  13: 'xl:col-span-13',
+  14: 'xl:col-span-14',
+  15: 'xl:col-span-15',
+  16: 'xl:col-span-16',
+  17: 'xl:col-span-17',
+  18: 'xl:col-span-18',
+  19: 'xl:col-span-19',
+  20: 'xl:col-span-20',
+  21: 'xl:col-span-21',
+  22: 'xl:col-span-22',
+  23: 'xl:col-span-23',
+  24: 'xl:col-span-24',
+};
+
+const colSpan2xl: Record<ColSpan, string> = {
+  1: '2xl:col-span-1',
+  2: '2xl:col-span-2',
+  3: '2xl:col-span-3',
+  4: '2xl:col-span-4',
+  5: '2xl:col-span-5',
+  6: '2xl:col-span-6',
+  7: '2xl:col-span-7',
+  8: '2xl:col-span-8',
+  9: '2xl:col-span-9',
+  10: '2xl:col-span-10',
+  11: '2xl:col-span-11',
+  12: '2xl:col-span-12',
+  13: '2xl:col-span-13',
+  14: '2xl:col-span-14',
+  15: '2xl:col-span-15',
+  16: '2xl:col-span-16',
+  17: '2xl:col-span-17',
+  18: '2xl:col-span-18',
+  19: '2xl:col-span-19',
+  20: '2xl:col-span-20',
+  21: '2xl:col-span-21',
+  22: '2xl:col-span-22',
+  23: '2xl:col-span-23',
+  24: '2xl:col-span-24',
+};
+
+export const colSpanMap: Record<Breakpoint, Record<ColSpan, string>> = {
+  base: colSpanBase,
+  sm: colSpanSm,
+  md: colSpanMd,
+  lg: colSpanLg,
+  xl: colSpanXl,
+  '2xl': colSpan2xl,
+};
+
+// Col start — colStartMap[breakpoint][start] → Tailwind class string
+// offset N → col-start-(N+1), so we need starts 1–25
+
+const colStartBase: Record<number, string> = {
+  1: 'col-start-1',
+  2: 'col-start-2',
+  3: 'col-start-3',
+  4: 'col-start-4',
+  5: 'col-start-5',
+  6: 'col-start-6',
+  7: 'col-start-7',
+  8: 'col-start-8',
+  9: 'col-start-9',
+  10: 'col-start-10',
+  11: 'col-start-11',
+  12: 'col-start-12',
+  13: 'col-start-13',
+  14: 'col-start-14',
+  15: 'col-start-15',
+  16: 'col-start-16',
+  17: 'col-start-17',
+  18: 'col-start-18',
+  19: 'col-start-19',
+  20: 'col-start-20',
+  21: 'col-start-21',
+  22: 'col-start-22',
+  23: 'col-start-23',
+  24: 'col-start-24',
+  25: 'col-start-25',
+};
+
+const colStartSm: Record<number, string> = {
+  1: 'sm:col-start-1',
+  2: 'sm:col-start-2',
+  3: 'sm:col-start-3',
+  4: 'sm:col-start-4',
+  5: 'sm:col-start-5',
+  6: 'sm:col-start-6',
+  7: 'sm:col-start-7',
+  8: 'sm:col-start-8',
+  9: 'sm:col-start-9',
+  10: 'sm:col-start-10',
+  11: 'sm:col-start-11',
+  12: 'sm:col-start-12',
+  13: 'sm:col-start-13',
+  14: 'sm:col-start-14',
+  15: 'sm:col-start-15',
+  16: 'sm:col-start-16',
+  17: 'sm:col-start-17',
+  18: 'sm:col-start-18',
+  19: 'sm:col-start-19',
+  20: 'sm:col-start-20',
+  21: 'sm:col-start-21',
+  22: 'sm:col-start-22',
+  23: 'sm:col-start-23',
+  24: 'sm:col-start-24',
+  25: 'sm:col-start-25',
+};
+
+const colStartMd: Record<number, string> = {
+  1: 'md:col-start-1',
+  2: 'md:col-start-2',
+  3: 'md:col-start-3',
+  4: 'md:col-start-4',
+  5: 'md:col-start-5',
+  6: 'md:col-start-6',
+  7: 'md:col-start-7',
+  8: 'md:col-start-8',
+  9: 'md:col-start-9',
+  10: 'md:col-start-10',
+  11: 'md:col-start-11',
+  12: 'md:col-start-12',
+  13: 'md:col-start-13',
+  14: 'md:col-start-14',
+  15: 'md:col-start-15',
+  16: 'md:col-start-16',
+  17: 'md:col-start-17',
+  18: 'md:col-start-18',
+  19: 'md:col-start-19',
+  20: 'md:col-start-20',
+  21: 'md:col-start-21',
+  22: 'md:col-start-22',
+  23: 'md:col-start-23',
+  24: 'md:col-start-24',
+  25: 'md:col-start-25',
+};
+
+const colStartLg: Record<number, string> = {
+  1: 'lg:col-start-1',
+  2: 'lg:col-start-2',
+  3: 'lg:col-start-3',
+  4: 'lg:col-start-4',
+  5: 'lg:col-start-5',
+  6: 'lg:col-start-6',
+  7: 'lg:col-start-7',
+  8: 'lg:col-start-8',
+  9: 'lg:col-start-9',
+  10: 'lg:col-start-10',
+  11: 'lg:col-start-11',
+  12: 'lg:col-start-12',
+  13: 'lg:col-start-13',
+  14: 'lg:col-start-14',
+  15: 'lg:col-start-15',
+  16: 'lg:col-start-16',
+  17: 'lg:col-start-17',
+  18: 'lg:col-start-18',
+  19: 'lg:col-start-19',
+  20: 'lg:col-start-20',
+  21: 'lg:col-start-21',
+  22: 'lg:col-start-22',
+  23: 'lg:col-start-23',
+  24: 'lg:col-start-24',
+  25: 'lg:col-start-25',
+};
+
+const colStartXl: Record<number, string> = {
+  1: 'xl:col-start-1',
+  2: 'xl:col-start-2',
+  3: 'xl:col-start-3',
+  4: 'xl:col-start-4',
+  5: 'xl:col-start-5',
+  6: 'xl:col-start-6',
+  7: 'xl:col-start-7',
+  8: 'xl:col-start-8',
+  9: 'xl:col-start-9',
+  10: 'xl:col-start-10',
+  11: 'xl:col-start-11',
+  12: 'xl:col-start-12',
+  13: 'xl:col-start-13',
+  14: 'xl:col-start-14',
+  15: 'xl:col-start-15',
+  16: 'xl:col-start-16',
+  17: 'xl:col-start-17',
+  18: 'xl:col-start-18',
+  19: 'xl:col-start-19',
+  20: 'xl:col-start-20',
+  21: 'xl:col-start-21',
+  22: 'xl:col-start-22',
+  23: 'xl:col-start-23',
+  24: 'xl:col-start-24',
+  25: 'xl:col-start-25',
+};
+
+const colStart2xl: Record<number, string> = {
+  1: '2xl:col-start-1',
+  2: '2xl:col-start-2',
+  3: '2xl:col-start-3',
+  4: '2xl:col-start-4',
+  5: '2xl:col-start-5',
+  6: '2xl:col-start-6',
+  7: '2xl:col-start-7',
+  8: '2xl:col-start-8',
+  9: '2xl:col-start-9',
+  10: '2xl:col-start-10',
+  11: '2xl:col-start-11',
+  12: '2xl:col-start-12',
+  13: '2xl:col-start-13',
+  14: '2xl:col-start-14',
+  15: '2xl:col-start-15',
+  16: '2xl:col-start-16',
+  17: '2xl:col-start-17',
+  18: '2xl:col-start-18',
+  19: '2xl:col-start-19',
+  20: '2xl:col-start-20',
+  21: '2xl:col-start-21',
+  22: '2xl:col-start-22',
+  23: '2xl:col-start-23',
+  24: '2xl:col-start-24',
+  25: '2xl:col-start-25',
+};
+
+export const colStartMap: Record<Breakpoint, Record<number, string>> = {
+  base: colStartBase,
+  sm: colStartSm,
+  md: colStartMd,
+  lg: colStartLg,
+  xl: colStartXl,
+  '2xl': colStart2xl,
+};
+
+// Gap utilities
+
+export const gapMap: Record<SpacingToken, string> = {
+  0: 'gap-0',
+  1: 'gap-1',
+  2: 'gap-2',
+  3: 'gap-3',
+  4: 'gap-4',
+  5: 'gap-5',
+  6: 'gap-6',
+  7: 'gap-7',
+  8: 'gap-8',
+  10: 'gap-10',
+  12: 'gap-12',
+  14: 'gap-14',
+  16: 'gap-16',
+  20: 'gap-20',
+  24: 'gap-24',
+};
+
+export const gapXMap: Record<SpacingToken, string> = {
+  0: 'gap-x-0',
+  1: 'gap-x-1',
+  2: 'gap-x-2',
+  3: 'gap-x-3',
+  4: 'gap-x-4',
+  5: 'gap-x-5',
+  6: 'gap-x-6',
+  7: 'gap-x-7',
+  8: 'gap-x-8',
+  10: 'gap-x-10',
+  12: 'gap-x-12',
+  14: 'gap-x-14',
+  16: 'gap-x-16',
+  20: 'gap-x-20',
+  24: 'gap-x-24',
+};
+
+export const gapYMap: Record<SpacingToken, string> = {
+  0: 'gap-y-0',
+  1: 'gap-y-1',
+  2: 'gap-y-2',
+  3: 'gap-y-3',
+  4: 'gap-y-4',
+  5: 'gap-y-5',
+  6: 'gap-y-6',
+  7: 'gap-y-7',
+  8: 'gap-y-8',
+  10: 'gap-y-10',
+  12: 'gap-y-12',
+  14: 'gap-y-14',
+  16: 'gap-y-16',
+  20: 'gap-y-20',
+  24: 'gap-y-24',
+};
+
+// Flexbox alignment
+
+export const alignItemsMap: Record<AlignItems, string> = {
+  start: 'items-start',
+  end: 'items-end',
+  center: 'items-center',
+  stretch: 'items-stretch',
+  baseline: 'items-baseline',
+};
+
+export const justifyContentMap: Record<JustifyContent, string> = {
+  start: 'justify-start',
+  end: 'justify-end',
+  center: 'justify-center',
+  between: 'justify-between',
+  around: 'justify-around',
+  evenly: 'justify-evenly',
+};
+
+// Responsive class resolver
+
+const BREAKPOINT_ORDER: Breakpoint[] = ['base', 'sm', 'md', 'lg', 'xl', '2xl'];
+
+export function resolveResponsiveClasses<T extends number>(
+  map: Record<Breakpoint, Record<T, string>>,
+  value: ResponsiveValue<T> | undefined,
+  defaultVal?: T
+): string[] {
+  if (value === undefined) {
+    if (defaultVal === undefined) return [];
+    const cls = map.base[defaultVal];
+    return cls ? [cls] : [];
+  }
+
+  if (typeof value === 'number') {
+    const cls = map.base[value as T];
+    return cls ? [cls] : [];
+  }
+
+  // Responsive object — emit a class for each breakpoint present
+  const classes: string[] = [];
+  for (const bp of BREAKPOINT_ORDER) {
+    const v = (value as Partial<Record<Breakpoint, T>>)[bp];
+    if (v !== undefined) {
+      const cls = map[bp][v];
+      if (cls) classes.push(cls);
+    }
+  }
+
+  // If nothing was emitted and there's a default, use it
+  if (classes.length === 0 && defaultVal !== undefined) {
+    const cls = map.base[defaultVal];
+    if (cls) classes.push(cls);
+  }
+
+  return classes;
+}

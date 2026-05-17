@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: preview-analysis
+spec:
+  args:
+    - name: namespace
+    - name: prometheus_address
+      value: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
+  metrics:
+    - name: preview-ready-pods
+      initialDelay: 20s
+      interval: 15s
+      count: 1
+      failureLimit: 1
+      consecutiveErrorLimit: 2
+      provider:
+        prometheus:
+          address: "{{args.prometheus_address}}"
+          timeout: 10
+          query: |
+            sum(
+              kube_pod_status_ready{
+                namespace="{{args.namespace}}",
+                condition="true",
+                pod=~"x1-core-node-.*"
+              }
+            )
+      successCondition: len(result) > 0 && result[0] >= 1
+      failureCondition: len(result) == 0 || result[0] < 1

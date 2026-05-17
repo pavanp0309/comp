@@ -1,0 +1,10 @@
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: x1-core-node-main
+  namespace: flux-system
+spec:
+  image: registry.digitalocean.com/x1core/x1node-main
+  interval: 1m
+  secretRef:
+    name: x1core

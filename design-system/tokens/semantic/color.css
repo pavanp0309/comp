@@ -1,0 +1,45 @@
+/* https://tailwindcss.com/docs/theme#theme-variable-namespaces */
+
+@theme static {
+  /* Brand & interactive */
+  --color-primary: var(--color-primary-500);
+  --color-primary-foreground: white;
+  --color-brand: var(--color-brand-500);
+  --color-brand-foreground: white;
+  --color-destructive: var(--color-destructive-600);
+  --color-destructive-foreground: white;
+  --color-success: var(--color-success-600);
+  --color-success-foreground: white;
+  --color-warning: var(--color-warning-600);
+  --color-warning-foreground: white;
+  --color-error: var(--color-error-600);
+  --color-error-foreground: white;
+  --color-info: var(--color-info-600);
+  --color-info-foreground: white;
+  --color-ring: var(--color-neutral-400);
+
+  /* Surfaces & layout */
+  --color-background: white;
+  --color-card: white;
+  --color-popover: white;
+  --color-inverse: black;
+  --color-inverse-foreground: white;
+  --color-overlay: rgb(0 0 0 / 0.5);
+  --color-muted: var(--color-neutral-100);
+  --color-accent: var(--color-neutral-50);
+  --color-border: var(--color-neutral-200);
+  --color-input: var(--color-neutral-200);
+
+  /* Rating-specific semantic tokens */
+  --color-rating-1: var(--color-error); /* Red */
+  --color-rating-2: #f97316; /* Orange (tailwind orange-500) */
+  --color-rating-3: #facc15; /* Yellow (tailwind yellow-400) */
+  --color-rating-4: #84cc16; /* Lime (tailwind lime-500) */
+  --color-rating-5: var(--color-success); /* Green */
+
+  /* gray bg combinations */
+  --color-default: var(--color-neutral-900);
+  --color-soft: var(--color-neutral-700);
+  --color-subtle: var(--color-neutral-500);
+  --color-dim: var(--color-neutral-400);
+}

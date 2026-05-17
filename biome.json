@@ -1,0 +1,239 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main"
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/build",
+      "!!**/coverage",
+      "!!**/playground/dist",
+      "!!**/design-system/dist",
+      "!!**/storybook-static",
+      "!!**/design-system/components/media/vendor-*.css"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "useEditorconfig": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100,
+    "lineEnding": "lf"
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "correctness": {
+        "useExhaustiveDependencies": "error",
+        "noUnusedVariables": "error",
+        "noUndeclaredVariables": "error"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "warn",
+        "noExplicitAny": "warn"
+      },
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["../../**"],
+                "message": "Use @/ aliases for deep relative imports."
+              }
+            ]
+          }
+        },
+        "noUselessElse": "warn"
+      },
+      "a11y": {
+        "noAutofocus": "warn"
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "recommended": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "design-system/modules/data-table/ui/skeletons/**",
+        "design-system/modules/data-table/ui/TablePrimitives/TableFooter.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noArrayIndexKey": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["design-system/components/**/*.ts", "design-system/components/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/modules/**"],
+                    "message": "Components layer must not import from modules layer. Move shared logic to components/utils or invert dependency."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "design-system/modules/data-table/runtime/**/*.ts",
+        "design-system/modules/data-table/runtime/**/*.tsx",
+        "design-system/modules/data-table/table/**/*.ts",
+        "design-system/modules/data-table/table/**/*.tsx",
+        "design-system/modules/data-table/hooks/**/*.ts",
+        "design-system/modules/data-table/hooks/**/*.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/modules/data-table/ui/**"],
+                    "message": "Runtime/table/hooks layers must not import from UI layer."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "design-system/modules/data-table/features/**/*.ts",
+        "design-system/modules/data-table/features/**/*.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/modules/data-table/ui/**"],
+                    "message": "Features layer must not import from UI layer."
+                  },
+                  {
+                    "group": ["@/modules/data-table/runtime/**"],
+                    "message": "Features layer must not import from runtime orchestration."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "design-system/modules/data-table/ui/**/*.ts",
+        "design-system/modules/data-table/ui/**/*.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/modules/data-table/config/**",
+                      "@/modules/data-table/hooks/**",
+                      "@/modules/data-table/runtime/**",
+                      "@/modules/data-table/table/**",
+                      "@/modules/data-table/types/**",
+                      "@/modules/data-table/utils/**",
+                      "@/modules/data-table/features/**/hooks/**",
+                      "@/modules/data-table/features/**/store/**",
+                      "@/modules/data-table/features/**/ui/**",
+                      "@/modules/data-table/features/**/components/**",
+                      "@/modules/data-table/features/**/filterFns/**",
+                      "@/modules/data-table/infra/**"
+                    ],
+                    "message": "UI layer should import from public boundaries only (runtime boundary + feature root exports)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "design-system/modules/data-table/infra/**/*.ts",
+        "design-system/modules/data-table/infra/**/*.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/modules/data-table/ui/**",
+                      "@/modules/data-table/runtime/**",
+                      "@/modules/data-table/table/**",
+                      "@/modules/data-table/hooks/**",
+                      "@/modules/data-table/features/**"
+                    ],
+                    "message": "Infra layer must stay isolated from UI/runtime/table/hooks/features."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    },
+    "formatter": {
+      "enabled": true,
+      "indentStyle": "space",
+      "indentWidth": 2
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "es5"
+    }
+  }
+}

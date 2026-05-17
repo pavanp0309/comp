@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: chakri
+resources:
+  - ../../base
+  - ingress-c.yaml
+  - ingress-preview-c.yaml
+
+
+patches:
+  - path: configmap-patch.yaml
+
+images:
+  - name: x1-core-node
+    newName: registry.digitalocean.com/x1core/x1node-chakri
+    newTag: chakri-0000000 # {"$imagepolicy": "flux-system:x1-core-node-chakri:tag"}

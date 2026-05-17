@@ -1,0 +1,45 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: x1-core-node
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: stagingblue.demo.atamai.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: x1-core-node-active
+                port:
+                  number: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: x1-core-node-preview
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: staginggreen.demo.atamai.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: x1-core-node-preview
+                port:
+                  number: 80
+    - host: bgreendemo.atamai.in
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: x1-core-node-preview
+                port:
+                  number: 80
